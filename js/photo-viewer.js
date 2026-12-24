@@ -16,7 +16,7 @@
 
         image.src = photo.href;
         image.alt = photo.querySelector("img").alt;
-        info.innerHTML = photo.querySelector(".photo-info").innerHTML;
+        info.innerHTML = photo.querySelector(".photo-info")?.innerHTML ?? "";
         viewer.showModal();
     });
 
