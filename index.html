@@ -43,7 +43,7 @@
                     <div class="card-grid">
                         <a class="card" href="projects/recruitment-dashboard.html">
                             <div class="card-image">
-                                <img src="images/business-intelligence-card.jpg" alt="Business Intelligence: a glowing network of points linked to one bright hexagon" loading="lazy">
+                                <img data-network-card src="images/business-intelligence-card.jpg" alt="Business Intelligence: a glowing network of points linked to one bright hexagon" loading="lazy">
                             </div>
                             <h3>Business Intelligence</h3>
                             <p>How I turned scattered hiring data into one recruitment dashboard everyone could work from.</p>
@@ -51,6 +51,13 @@
                         <a class="card" href="projects/tudong.html">
                             <div class="card-image">
                                 <img src="images/tudong-card.png" alt="Tudong 兔懂: a bunny in headphones holding a flashcard" loading="lazy">
+                                <svg class="sound-waves" width="0" height="0" viewBox="0 0 1200 750" aria-hidden="true">
+                                    <path class="cover" d="M118.5 374Q100.5 406.5 118.5 439M94 354Q64 406 94 458M459.5 374Q477.5 406.5 459.5 439M484.5 354Q514.5 406 484.5 458"/>
+                                    <path class="wave inner" style="--push: -7px" d="M118.5 374Q100.5 406.5 118.5 439"/>
+                                    <path class="wave outer" style="--push: -9px" d="M94 354Q64 406 94 458"/>
+                                    <path class="wave inner" style="--push: 7px" d="M459.5 374Q477.5 406.5 459.5 439"/>
+                                    <path class="wave outer" style="--push: 9px" d="M484.5 354Q514.5 406 484.5 458"/>
+                                </svg>
                             </div>
                             <h3>Tudong 兔懂</h3>
                             <p>Turns the Chinese you watch into Anki flashcards, with live characters and pinyin.</p>
@@ -128,6 +135,7 @@
             openFromAddress();
             window.addEventListener("hashchange", openFromAddress);
         </script>
+        <script src="js/network-card.js"></script>
 
     </body>
 </html>
