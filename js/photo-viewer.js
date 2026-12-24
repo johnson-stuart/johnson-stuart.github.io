@@ -1,4 +1,4 @@
-// Opens a photo from the grid larger, uncropped, with its place, camera and settings underneath.
+// Opens a photo from the grid larger, with its place, camera and settings underneath.
 // Without JavaScript the photos are plain links to the full image.
 (() => {
     const grid = document.querySelector(".photo-grid");
