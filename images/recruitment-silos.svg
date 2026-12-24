@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="900" height="460" fill="#f5f3ef"/>
+  <circle cx="450" cy="250" r="185" fill="#def3ed"/>
+  <path d="M30 404H870" stroke="#123c38" stroke-width="6" stroke-linecap="round"/>
+  <!-- HR silo -->
+  <g stroke="#123c38" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 404V152a100 82 0 0 1 200 0V404Z" fill="#fffaf3"/>
+    <path d="M60 152a100 82 0 0 1 200 0Z" fill="#0c8a7b"/>
+    <path d="M60 330H260" fill="none"/>
+    <rect x="137" y="346" width="46" height="58" rx="5" fill="#f08a2c"/>
+  </g>
+  <circle cx="172" cy="377" r="4" fill="#123c38"/>
+  <text x="160" y="222" text-anchor="middle" font-size="38" font-weight="700" fill="#123c38">HR</text>
+  <text x="160" y="264" text-anchor="middle" font-size="27" fill="#3f4f4c">Headcount</text>
+  <text x="160" y="298" text-anchor="middle" font-size="27" fill="#3f4f4c">data</text>
+  <!-- Recruitment silo -->
+  <g stroke="#123c38" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M640 404V152a100 82 0 0 1 200 0V404Z" fill="#fffaf3"/>
+    <path d="M640 152a100 82 0 0 1 200 0Z" fill="#f08a2c"/>
+    <path d="M640 330H840" fill="none"/>
+    <rect x="717" y="346" width="46" height="58" rx="5" fill="#0c8a7b"/>
+  </g>
+  <circle cx="752" cy="377" r="4" fill="#123c38"/>
+  <text x="740" y="222" text-anchor="middle" font-size="27" font-weight="700" fill="#123c38">Recruitment</text>
+  <text x="740" y="264" text-anchor="middle" font-size="27" fill="#3f4f4c">Hiring</text>
+  <text x="740" y="298" text-anchor="middle" font-size="27" fill="#3f4f4c">reports</text>
+  <!-- Leader in the middle -->
+  <g stroke="#123c38" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M372 404V372a78 72 0 0 1 156 0V404Z" fill="#0c8a7b"/>
+    <path d="M426 305l24 30 24-30" fill="#fffaf3"/>
+    <circle cx="450" cy="250" r="56" fill="#ffd9bd"/>
+    <path d="M394 246c-2-42 26-62 58-60 34 0 58 24 54 60-14-4-24-14-29-27-20 17-52 25-83 27Z" fill="#123c38"/>
+    <path d="M438 281q12-7 24 0" fill="none" stroke-width="5"/>
+  </g>
+  <circle cx="432" cy="258" r="5" fill="#123c38"/><circle cx="470" cy="258" r="5" fill="#123c38"/>
+  <!-- Questions -->
+  <g fill="#f08a2c" font-weight="700" text-anchor="middle">
+    <text x="450" y="150" font-size="84">?</text>
+    <text x="362" y="182" font-size="58" transform="rotate(-16 362 182)">?</text>
+    <text x="540" y="182" font-size="58" transform="rotate(16 540 182)">?</text>
+  </g>
+  <g fill="none" stroke="#123c38" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14">
+    <path d="M280 330H350"/><path d="M550 330H620"/>
+  </g>
+</svg>

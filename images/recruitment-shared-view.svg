@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460">
+  <rect width="900" height="460" fill="#f5f3ef"/>
+  <circle cx="450" cy="235" r="215" fill="#def3ed"/>
+  <!-- Shared screen -->
+  <g stroke="#123c38" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="225" y="42" width="450" height="266" rx="16" fill="#fffaf3"/>
+    <path d="M225 84H675" fill="none"/>
+  </g>
+  <circle cx="250" cy="63" r="6" fill="#f08a2c"/><circle cx="272" cy="63" r="6" fill="#0c8a7b"/><circle cx="294" cy="63" r="6" fill="#5a55d6"/>
+  <g fill="#def3ed">
+    <rect x="248" y="102" width="92" height="44" rx="8"/><rect x="352" y="102" width="92" height="44" rx="8"/>
+    <rect x="456" y="102" width="92" height="44" rx="8"/><rect x="560" y="102" width="92" height="44" rx="8"/>
+  </g>
+  <g fill="#123c38">
+    <rect x="260" y="114" width="34" height="20" rx="5"/><rect x="364" y="114" width="26" height="20" rx="5"/>
+    <rect x="468" y="114" width="40" height="20" rx="5"/><rect x="572" y="114" width="30" height="20" rx="5"/>
+  </g>
+  <g>
+    <rect x="248" y="168" width="96" height="18" fill="#0c8a7b"/><rect x="347" y="168" width="58" height="18" fill="#f08a2c"/><rect x="408" y="168" width="30" height="18" rx="4" fill="#5a55d6"/>
+    <rect x="248" y="198" width="66" height="18" fill="#0c8a7b"/><rect x="317" y="198" width="46" height="18" fill="#f08a2c"/><rect x="366" y="198" width="18" height="18" rx="4" fill="#5a55d6"/>
+    <rect x="248" y="228" width="48" height="18" fill="#0c8a7b"/><rect x="299" y="228" width="28" height="18" rx="4" fill="#f08a2c"/>
+  </g>
+  <g fill="#0c8a7b">
+    <path d="M484 262v-78a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v78Z"/><path d="M528 262v-54a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v54Z"/>
+    <path d="M572 262v-66a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v66Z"/><path d="M616 262v-30a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v30Z"/>
+  </g>
+  <!-- People, seen from behind -->
+  <g stroke="#123c38" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M128 463V436a84 72 0 0 1 168 0V463Z" fill="#f08a2c"/>
+    <rect x="196" y="348" width="32" height="30" fill="#ffd9bd"/>
+    <path d="M160 312a52 54 0 0 1 104 0c0 32-22 52-52 52s-52-20-52-52Z" fill="#7a4a2b"/>
+    <path d="M366 463V430a84 72 0 0 1 168 0V463Z" fill="#0c8a7b"/>
+    <rect x="434" y="342" width="32" height="30" fill="#c98e63"/>
+    <circle cx="450" cy="256" r="20" fill="#123c38"/>
+    <path d="M398 312a52 54 0 0 1 104 0c0 30-22 48-52 48s-52-18-52-48Z" fill="#123c38"/>
+    <path d="M604 463V436a84 72 0 0 1 168 0V463Z" fill="#5a55d6"/>
+    <rect x="672" y="348" width="32" height="30" fill="#ffd9bd"/>
+    <path d="M636 312a52 54 0 0 1 104 0v72H636Z" fill="#e0a03c"/>
+  </g>
+</svg>

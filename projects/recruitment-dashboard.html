@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="How Stuart Johnson turned scattered hiring data into one recruitment dashboard, using Power Query, SharePoint and Oracle Analytics.">
+        <meta content="One clear view of recruitment - Stuart Johnson" property="og:title"/>
+        <meta content="article" property="og:type"/>
+        <meta content="https://johnson-stuart.github.io/projects/recruitment-dashboard.html" property="og:url"/>
+        <meta content="https://johnson-stuart.github.io/images/recruitment-dashboard-card.png" property="og:image"/>
+        <title>One clear view of recruitment - Stuart Johnson</title>
+        <link rel="stylesheet" href="../styles.css">
+    </head>
+
+    <body>
+
+        <nav class="back-nav">
+            <a href="../index.html">← Stuart Johnson</a>
+        </nav>
+
+        <article class="article case-study">
+            <p class="article-eyebrow">Business Intelligence</p>
+            <h1>One clear view of recruitment</h1>
+            <p class="article-lede">How I brought scattered hiring data into a dashboard that everyone could work from.</p>
+
+            <dl class="facts">
+                <div><dt>What I did</dt><dd>Scoping, data model, automation and dashboard design</dd></div>
+                <div><dt>Tools</dt><dd>Excel, Power Query, SharePoint, Oracle Analytics</dd></div>
+                <div><dt>Who it's for</dt><dd>VPs, hiring managers and the recruitment team</dd></div>
+            </dl>
+
+            <h2>The problem</h2>
+            <p>When a company reaches a certain size, its data tends to settle into departments. HR has the headcount. The recruitment team has the hiring reports, in a system few people know how to use. If you're a VP or head of department, it's hard to see across both.</p>
+
+            <figure class="diagram">
+                <img src="../images/recruitment-silos.svg" width="900" height="460" alt="A puzzled leader standing between two silos: HR, holding headcount data, and Recruitment, holding hiring reports">
+            </figure>
+
+            <p>That made some simple questions surprisingly hard to answer:</p>
+
+            <ul class="bubbles">
+                <li>How many interviews do we have scheduled this week?</li>
+                <li>How many people are due to start next quarter?</li>
+                <li>Are there any bottlenecks in the process?</li>
+            </ul>
+
+            <p>To answer them, I had three things to do:</p>
+
+            <div class="panels">
+                <div class="panel"><h3>Find the data</h3><p>Work out what each system could give us, and whether we could get it regularly.</p></div>
+                <div class="panel"><h3>Connect it</h3><p>Bring it into one model that could answer real business questions.</p></div>
+                <div class="panel"><h3>Share it</h3><p>Present it in a clear dashboard that was easy to share with every stakeholder.</p></div>
+            </div>
+
+            <h2>Starting with the questions</h2>
+            <p>I started with a conversation, not a chart. I proposed to our VPs that we look at recruitment from two angles:</p>
+
+            <div class="panels">
+                <div class="panel">
+                    <h3>Is the process working well?</h3>
+                    <ul>
+                        <li>How long it takes to fill a role</li>
+                        <li>Which stage, if any, slows us down: screening, CV review or interview</li>
+                        <li>How many screened candidates are declined</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>Are we on track?</h3>
+                    <ul>
+                        <li>Hires so far against our hiring plan</li>
+                        <li>How many more we need to reach our headcount target</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p>Once we'd agreed the plan, I worked backwards from each metric to the fields it needed.</p>
+
+            <figure class="diagram">
+                <div class="equation">
+                    <span class="chip chip-main">Time to fill</span>
+                    <span class="op">=</span>
+                    <span class="chip">Role closing date</span>
+                    <span class="op">−</span>
+                    <span class="chip">Role opening date</span>
+                </div>
+                <figcaption>One metric, two fields to add to the checklist.</figcaption>
+            </figure>
+
+            <p>Doing this for every metric gave me a checklist of everything the final dataset had to contain. It's quiet work, but it pays off. With the calculations settled early, I could spend the dashboard stage on design and communication.</p>
+
+            <h2>Building the dataset</h2>
+            <p>The data came out of the recruitment system as Excel workbooks. I used Power Query, connected to SharePoint, to combine them into one dataset. To refresh it, you drop the new files into a folder and run the query.</p>
+
+            <figure class="diagram">
+                <ol class="flow">
+                    <li>
+                        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h14l8 8v24H10zM24 4v8h8M15 19h12M15 25h12M15 31h12M21 19v12"/></svg>
+                        <strong>Export</strong>Excel files from the recruitment system
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32V9h11l4 5h17v18zM20 18v9M16 23.5l4 4 4-4"/></svg>
+                        <strong>Drop</strong>Into a SharePoint folder
+                    </li>
+                    <li class="flow-mine">
+                        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33 17A14 14 0 0 0 8 13M7 6v8h8M7 23a14 14 0 0 0 25 4M33 34v-8h-8"/></svg>
+                        <strong>Refresh</strong>Power Query cleans and combines
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 6h32v23H4zM14 36h12M20 29v7M12 24v-6M20 24V12M28 24v-9"/></svg>
+                        <strong>Explore</strong>Dashboard in Oracle Analytics
+                    </li>
+                </ol>
+            </figure>
+
+            <p>One common key, the requisition ID, links each role to its candidates:</p>
+
+            <figure class="diagram">
+                <div class="join">
+                    <div class="join-table"><b>Roles</b><span class="key">Requisition ID</span><span>Role opening date</span><span>Role closing date</span></div>
+                    <div class="join-link"></div>
+                    <div class="join-table"><b>Candidates</b><span class="key">Requisition ID</span><span>Recruitment stage</span><span>Latest interview date</span></div>
+                </div>
+                <figcaption>A simplified view of the model.</figcaption>
+            </figure>
+
+            <p>With my checklist in hand, I removed anything out of scope and automated anything that was missing. For example, the report had separate columns for interview dates 1, 2 and 3, so I built a Power Query step to pull out the latest one.</p>
+
+            <h2>Designing the dashboard</h2>
+            <p>I built the dashboard in Oracle Analytics, our internal BI tool. The top row shows where recruitment stands right now. Below it, one chart shows which hiring managers have the most candidates to deal with, and another shows forward starters: people who are due to join, month by month.</p>
+            <p>Remember those three questions? Try them here.</p>
+
+            <figure class="diagram dashboard-figure">
+                <div class="ask" id="ask" hidden>
+                    <div class="ask-buttons">
+                        <button type="button" aria-pressed="false" data-target="kpi-interviews" data-answer="14 interviews are in the diary.">Interviews scheduled?</button>
+                        <button type="button" aria-pressed="false" data-target="chart-starters" data-answer="10 people are due to start between January and March.">Starting next quarter?</button>
+                        <button type="button" aria-pressed="false" data-target="chart-managers" data-answer="Manager A is the one to help: 14 candidates, half of them waiting for a CV review.">Any bottlenecks?</button>
+                    </div>
+                    <p class="ask-answer" aria-live="polite">Pick a question to see where the answer is.</p>
+                </div>
+
+                <div class="dash" id="dash">
+                    <div class="dash-title">Recruitment dashboard <span>Mock-up with made-up data</span></div>
+                    <dl class="kpis">
+                        <div class="kpi"><dt>Open requisitions</dt><dd>12</dd></div>
+                        <div class="kpi"><dt>Remaining vacancies</dt><dd>18</dd></div>
+                        <div class="kpi"><dt>CVs at review</dt><dd>21</dd></div>
+                        <div class="kpi" id="kpi-interviews"><dt>Interviews scheduled</dt><dd>14</dd></div>
+                        <div class="kpi"><dt>Offers sent</dt><dd>6</dd></div>
+                        <div class="kpi"><dt>Forward starters</dt><dd>11</dd></div>
+                    </dl>
+                    <div class="dash-charts">
+                        <div class="dash-chart" id="chart-managers">
+                            <h3>Candidates by hiring manager</h3>
+                            <div class="legend"><span><i class="s-cv"></i>CV review</span><span><i class="s-int"></i>Interview</span><span><i class="s-off"></i>Offer</span></div>
+                            <div class="bar-row" tabindex="0" role="img" aria-label="Manager A: 7 at CV review, 5 at interview, 2 at offer">
+                                <span>Manager A</span>
+                                <span class="bar-track"><i class="s-cv" style="--n:7"></i><i class="s-int" style="--n:5"></i><i class="s-off" style="--n:2"></i><b>14</b></span>
+                                <span class="bar-tip">7 CV review · 5 interview · 2 offer</span>
+                            </div>
+                            <div class="bar-row" tabindex="0" role="img" aria-label="Manager B: 5 at CV review, 4 at interview, 1 at offer">
+                                <span>Manager B</span>
+                                <span class="bar-track"><i class="s-cv" style="--n:5"></i><i class="s-int" style="--n:4"></i><i class="s-off" style="--n:1"></i><b>10</b></span>
+                                <span class="bar-tip">5 CV review · 4 interview · 1 offer</span>
+                            </div>
+                            <div class="bar-row" tabindex="0" role="img" aria-label="Manager C: 4 at CV review, 2 at interview, 2 at offer">
+                                <span>Manager C</span>
+                                <span class="bar-track"><i class="s-cv" style="--n:4"></i><i class="s-int" style="--n:2"></i><i class="s-off" style="--n:2"></i><b>8</b></span>
+                                <span class="bar-tip">4 CV review · 2 interview · 2 offer</span>
+                            </div>
+                            <div class="bar-row" tabindex="0" role="img" aria-label="Manager D: 3 at CV review, 2 at interview, 1 at offer">
+                                <span>Manager D</span>
+                                <span class="bar-track"><i class="s-cv" style="--n:3"></i><i class="s-int" style="--n:2"></i><i class="s-off" style="--n:1"></i><b>6</b></span>
+                                <span class="bar-tip">3 CV review · 2 interview · 1 offer</span>
+                            </div>
+                            <div class="bar-row" tabindex="0" role="img" aria-label="Manager E: 2 at CV review, 1 at interview, 0 at offer">
+                                <span>Manager E</span>
+                                <span class="bar-track"><i class="s-cv" style="--n:2"></i><i class="s-int" style="--n:1"></i><b>3</b></span>
+                                <span class="bar-tip">2 CV review · 1 interview · 0 offer</span>
+                            </div>
+                        </div>
+                        <div class="dash-chart" id="chart-starters">
+                            <h3>Forward starters by month</h3>
+                            <div class="columns" role="img" aria-label="January 4, February 3, March 3, April 1">
+                                <div><b>4</b><i style="--n:4"></i></div><div><b>3</b><i style="--n:3"></i></div><div><b>3</b><i style="--n:3"></i></div><div><b>1</b><i style="--n:1"></i></div>
+                            </div>
+                            <div class="column-labels" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
+                        </div>
+                    </div>
+                </div>
+                <figcaption>I've recreated the layout with made-up numbers, so no real data is shown.</figcaption>
+
+                <details class="dash-data">
+                    <summary>See the chart data as a table</summary>
+                    <table>
+                        <caption>Candidates by hiring manager</caption>
+                        <thead><tr><th scope="col">Hiring manager</th><th scope="col">CV review</th><th scope="col">Interview</th><th scope="col">Offer</th><th scope="col">Total</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Manager A</th><td>7</td><td>5</td><td>2</td><td>14</td></tr>
+                            <tr><th scope="row">Manager B</th><td>5</td><td>4</td><td>1</td><td>10</td></tr>
+                            <tr><th scope="row">Manager C</th><td>4</td><td>2</td><td>2</td><td>8</td></tr>
+                            <tr><th scope="row">Manager D</th><td>3</td><td>2</td><td>1</td><td>6</td></tr>
+                            <tr><th scope="row">Manager E</th><td>2</td><td>1</td><td>0</td><td>3</td></tr>
+                        </tbody>
+                    </table>
+                </details>
+            </figure>
+
+            <h2>What changed</h2>
+            <p>Before the dashboard, recruitment updates stayed with the recruitment team. Everyone else relied on Teams messages and a Monday stand-up. By Thursday, only the hiring managers and recruiters knew where things stood.</p>
+
+            <figure class="diagram">
+                <div class="week">
+                    <span class="corner"></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+                    <b>Before</b><div class="bar bar-before"><span>Fresh from stand-up</span><span>Out of date</span></div>
+                    <b>After</b><div class="bar bar-after"><span>Near-live, all week</span></div>
+                </div>
+                <figcaption>How current the picture was for everyone outside recruitment.</figcaption>
+            </figure>
+
+            <p>The dashboard gave every stakeholder the same, near-live picture. It also encouraged better data: when everyone can see the numbers, their owners have good reason to keep them accurate and up to date.</p>
+
+            <figure class="diagram">
+                <img src="../images/recruitment-shared-view.svg" width="900" height="460" loading="lazy" alt="Three colleagues looking at the same dashboard on one large screen">
+            </figure>
+
+            <div class="article-cta">
+                <p>Do you have a question your data should be able to answer? I'd love to hear about it.</p>
+                <a class="btn-primary" href="../index.html#contact">Get in touch</a>
+            </div>
+        </article>
+
+        <footer class="footer">
+            <p>© 2026 Stuart Johnson. All rights reserved.</p>
+        </footer>
+
+        <script>
+            // Each question button highlights the part of the dashboard that answers it.
+            const ask = document.getElementById("ask");
+            const dash = document.getElementById("dash");
+            const answer = ask.querySelector(".ask-answer");
+            const prompt = answer.textContent;
+            const buttons = ask.querySelectorAll("button");
+            ask.hidden = false;
+
+            buttons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const turnOn = button.getAttribute("aria-pressed") === "false";
+                    buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+                    dash.querySelectorAll(".is-answer").forEach((el) => el.classList.remove("is-answer"));
+                    dash.classList.toggle("is-asking", turnOn);
+                    answer.textContent = turnOn ? button.dataset.answer : prompt;
+                    if (turnOn) {
+                        button.setAttribute("aria-pressed", "true");
+                        document.getElementById(button.dataset.target).classList.add("is-answer");
+                    }
+                });
+            });
+        </script>
+
+    </body>
+</html>
