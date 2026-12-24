@@ -27,13 +27,15 @@
         </header>
 
         <main>
-            <!-- Projects and articles, with tabs to switch between them.
+            <!-- Projects, articles and photos, with tabs to switch between them.
                  To add one, copy a <a class="card"> block into the "card-grid" of the right panel
-                 (projects-panel or articles-panel) and change the link, image, title and text. -->
+                 (projects-panel or articles-panel) and change the link, image, title and text.
+                 Photos work differently: see the note in photos-panel. -->
             <section class="cards-section" id="projects">
-                <div class="tabs" role="tablist" aria-label="Projects and articles" hidden>
+                <div class="tabs" role="tablist" aria-label="Projects, articles and photos" hidden>
                     <button type="button" role="tab" id="projects-tab" aria-controls="projects-panel" aria-selected="true">Projects</button>
                     <button type="button" role="tab" id="articles-tab" aria-controls="articles-panel" aria-selected="false" tabindex="-1">Articles</button>
+                    <button type="button" role="tab" id="photos-tab" aria-controls="photos-panel" aria-selected="false" tabindex="-1">Photos</button>
                 </div>
 
                 <div id="projects-panel" role="tabpanel" aria-labelledby="projects-tab">
@@ -73,6 +75,27 @@
                     <div class="card-grid">
                     </div>
                 </div>
+
+                <div id="photos-panel" role="tabpanel" aria-labelledby="photos-tab">
+                    <h2 class="panel-title">Photos</h2>
+                    <!-- When the first photo is ready, delete this line and put it in the grid below. -->
+                    <p class="section-sub">Photos coming soon.</p>
+
+                    <!-- One photo looks like this. The link is the full photo and the img is a smaller copy for the grid.
+                         Remove the GPS data from both files before adding them: this site is public.
+
+                        <a class="photo" href="images/photos/west-lake.jpg">
+                            <img src="images/photos/west-lake-small.jpg" alt="Describe the photo here" loading="lazy">
+                            <span class="photo-info">
+                                <strong>West Lake, Hangzhou</strong>
+                                <span>Camera or phone name</span>
+                                <span>24mm · f/1.8 · 1/250s · ISO 64</span>
+                            </span>
+                        </a>
+                    -->
+                    <div class="photo-grid">
+                    </div>
+                </div>
             </section>
 
             <!-- Contact form -->
@@ -87,12 +110,19 @@
             </section>
         </main>
 
+        <!-- Opens over the page when a photo is clicked (js/photo-viewer.js) -->
+        <dialog class="photo-viewer" aria-label="Photo">
+            <button type="button" class="photo-viewer-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <img alt="">
+            <p class="photo-viewer-info"></p>
+        </dialog>
+
         <footer class="footer">
             <p>© 2026 Stuart Johnson. All rights reserved.</p>
         </footer>
 
         <script>
-            // Projects / Articles tabs. Adding #articles to the address opens the Articles tab directly.
+            // Projects / Articles / Photos tabs. Adding #articles or #photos to the address opens that tab directly.
             const tabList = document.querySelector(".tabs");
             const tabs = [...tabList.querySelectorAll("button")];
 
@@ -107,23 +137,21 @@
 
             function selectTab(tab) {
                 showTab(tab);
-                history.replaceState(null, "", tab.id === "articles-tab" ? "#articles" : "#projects");
+                history.replaceState(null, "", "#" + tab.id.replace("-tab", ""));
             }
 
             function openFromAddress() {
-                if (location.hash === "#articles") {
-                    showTab(tabs[1]);
-                    tabList.scrollIntoView();
-                } else {
-                    showTab(tabs[0]);
-                }
+                const tab = tabs.find((t) => "#" + t.id.replace("-tab", "") === location.hash);
+                showTab(tab || tabs[0]);
+                if (tab && tab !== tabs[0]) tabList.scrollIntoView();
             }
 
             tabs.forEach((tab, i) => {
                 tab.addEventListener("click", () => selectTab(tab));
                 tab.addEventListener("keydown", (event) => {
                     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-                    const other = tabs[1 - i];
+                    const step = event.key === "ArrowRight" ? 1 : -1;
+                    const other = tabs[(i + step + tabs.length) % tabs.length];
                     selectTab(other);
                     other.focus();
                 });
@@ -136,6 +164,7 @@
             window.addEventListener("hashchange", openFromAddress);
         </script>
         <script src="js/network-card.js"></script>
+        <script src="js/photo-viewer.js"></script>
 
     </body>
 </html>

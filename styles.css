@@ -117,6 +117,16 @@ a {
   border-radius: 2px;
 }
 
+@media (max-width: 380px) {
+  .tabs {
+    gap: 20px;
+  }
+
+  .tabs button {
+    font-size: 20px;
+  }
+}
+
 .section-sub {
   margin: 4px 0 20px;
   font-style: italic;
@@ -251,6 +261,120 @@ a {
   .card-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Photo grid ---------- */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f1efe8;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo:focus-visible {
+  outline: 3px solid #0b0b0b;
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+/* Place, camera and settings, shown over the photo on hover */
+.photo-info {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 48px 14px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75) 60%);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.photo-info > * {
+  display: block;
+}
+
+.photo:focus-visible .photo-info {
+  opacity: 1;
+}
+
+/* Touch screens have no hover: a tap opens the photo with its info underneath. */
+@media (hover: hover) {
+  .photo:hover .photo-info {
+    opacity: 1;
+  }
+}
+
+/* The larger view */
+.photo-viewer {
+  box-sizing: border-box;
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  text-align: center;
+}
+
+.photo-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.photo-viewer > img {
+  display: block;
+  max-width: 94vw;
+  /* Leaves room for the close button above and the info below. */
+  max-height: calc(100vh - 200px);
+  max-height: calc(100dvh - 200px);
+  margin: 0 auto;
+}
+
+.photo-viewer-info {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.photo-viewer-info > * {
+  display: block;
+}
+
+.photo-viewer-close {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #ffffff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.photo-viewer-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.photo-viewer-close:focus-visible {
+  outline: 2px solid #ffffff;
 }
 
 /* ---------- Article pages ---------- */
